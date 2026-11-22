@@ -108,4 +108,21 @@ else()
     message("Prism_Vulkan: OFF")
 endif()
 
+# Generated C API layer produced by the Generator project (HexaGen.Cpp2C). Defined here (not via
+# add_subdirectory) because HexaGen wipes the output directory on every regeneration,
+# which would delete a CMakeLists.txt placed inside it.
+file(GLOB PRISM_C_SOURCES CONFIGURE_DEPENDS generated/c/src/*.cpp)
+
+add_subdirectory(external/HexaGen.Cpp.Runtime)
+
+add_library(PrismC SHARED ${PRISM_C_SOURCES})
+target_include_directories(PrismC PUBLIC generated/c/include)
+target_link_libraries(PrismC PUBLIC PrismStatic HexaGenRuntime)
+target_compile_definitions(PrismC PRIVATE BUILD_SHARED)
+set_target_properties(PrismC PROPERTIES CXX_STANDARD 23 CXX_STANDARD_REQUIRED ON CXX_EXTENSIONS OFF)
+
+if(WIN32)
+    target_compile_definitions(PrismC PRIVATE NOMINMAX)
+endif()
+
 add_subdirectory(example)

@@ -1,0 +1,10 @@
+#pragma once
+
+namespace HexaGenRuntime
+{
+    template<class To, class From>
+    constexpr To bit_cast(const From& src) noexcept
+    {
+        return __builtin_bit_cast(To, src);
+    }
+} 

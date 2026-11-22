@@ -1,0 +1,25 @@
+{
+  "LogLevel": 3,
+  "CppLogLevel": 4,
+  "IncludeFolders": [],
+  "SystemIncludeFolders": [
+    "../external/DirectXTex/DirectXTex",
+    "../external/SDL/include",
+    "../external/stubs",
+    "../external/vma/include"
+  ],
+  "Defines": [
+    "HEXA_PRISM_VULKAN",
+    "_ALLOW_COMPILER_AND_STL_VERSION_MISMATCH"
+  ],
+  "AdditionalArguments": [],
+  "NamePrefix": "",
+  "Includes": [
+    "prism.hpp",
+    "prism_asset.hpp",
+    "prism_texture_loader.hpp",
+    "shader_cache.hpp"
+  ],
+  "SubClasses": {},
+  "TemplateDissolvers": []
+}
