@@ -359,8 +359,8 @@ namespace DepthStencilDescriptions
 }
 
 struct InputElementDescription
-{	
-	std::string semanticName;
+{
+	const char* semanticName;
 	uint32_t semanticIndex;
 	Format format;
 	uint32_t slot;

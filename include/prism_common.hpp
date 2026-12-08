@@ -532,7 +532,7 @@ HEXA_PRISM_NAMESPACE_BEGIN
 		std::string text;
 
 	public:
-		TextShaderSource(const std::string& identifier, const std::string& text) : identifier(identifier), text(text)
+		TextShaderSource(const char* identifier, const char* text) : identifier(identifier), text(text)
 		{
 		}
 

@@ -16,23 +16,23 @@ HEXA_PRISM_NAMESPACE_BEGIN
 		g_assetCallbackUserData = userData;
 	}
 
-	bool ReadAsset(const AssetPath& path, std::vector<uint8_t>& outData)
+	PrismObj<Blob> ReadAsset(const AssetPath& path)
 	{
 		if (!g_assetReadCallback || !g_assetFreeCallback)
 		{
-			return false;
+			return {};
 		}
 
 		size_t size = 0;
 		uint8_t* data = g_assetReadCallback(path.raw.c_str(), &size, g_assetCallbackUserData);
 		if (!data)
 		{
-			return false;
+			return {};
 		}
 
-		outData.assign(data, data + size);
+		auto blob = MakePrismObj<Blob>(data, size, true, true);
 		g_assetFreeCallback(data, g_assetCallbackUserData);
-		return true;
+		return blob;
 	}
 
 HEXA_PRISM_NAMESPACE_END

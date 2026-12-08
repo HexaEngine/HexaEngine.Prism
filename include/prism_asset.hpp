@@ -1,5 +1,6 @@
 #pragma once
 #include "prism_base.hpp"
+#include "prism_common.hpp"
 #include "utils/span.hpp"
 
 HEXA_PRISM_NAMESPACE_BEGIN
@@ -43,6 +44,6 @@ HEXA_PRISM_NAMESPACE_BEGIN
 	using AssetFreeCallback = void(*)(uint8_t* data, void* userData);
 
 	void SetAssetReadCallback(AssetReadCallback readCallback, AssetFreeCallback freeCallback, void* userData = nullptr);
-	bool ReadAsset(const AssetPath& path, std::vector<uint8_t>& outData);
+	PrismObj<Blob> ReadAsset(const AssetPath& path);
 
 HEXA_PRISM_NAMESPACE_END

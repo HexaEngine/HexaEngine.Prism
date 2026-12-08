@@ -116,12 +116,12 @@ HEXA_PRISM_NAMESPACE_BEGIN
 	{
 		AssetPath assetPath(path);
 
-		std::vector<uint8_t> data;
-		if (!ReadAsset(assetPath, data))
+		auto data = ReadAsset(assetPath);
+		if (!data)
 		{
 			return false;
 		}
-		return LoadFromMemory(assetPath.GetPath().data(), data.data(), data.size(), outImage);
+		return LoadFromMemory(assetPath.GetPath().data(), data->GetData(), data->GetLength(), outImage);
 	}
 
 	bool TextureLoader::Load(const char* path, DirectX::ScratchImage& outImage) const
